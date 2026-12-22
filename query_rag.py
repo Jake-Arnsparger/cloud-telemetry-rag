@@ -32,18 +32,15 @@ def retrieve_context(question: str, top_k: int = 3) -> list[str]:
 def ask_diagnostics(question: str) -> str:
     context_lines = retrieve_context(question, top_k=3)
     formatted_context = "\n".join(f"- {line}" for line in context_lines)
-
     system_prompt = (
         "You are an automated cloud telemetry diagnostic assistant. "
         "Answer strictly using the retrieved telemetry log entries provided. "
         "Cite exact timestamps and status flags. If the logs do not contain the answer, state that clearly."
     )
-
     user_message = (
         f"Retrieved Telemetry Logs:\n{formatted_context}\n\n"
         f"Diagnostic Question: {question}"
     )
-
     response = bedrock.converse(
         modelId=LLM_MODEL_ID,
         system=[{"text": system_prompt}],
@@ -51,14 +48,13 @@ def ask_diagnostics(question: str) -> str:
         inferenceConfig={"maxTokens": 300, "temperature": 0.1},
     )
     return response["output"]["message"]["content"][0]["text"]
-
 if __name__ == "__main__":
-    print("=== Cloud Telemetry RAG Diagnostic CLI (type 'exit' to quit) ===")
+    print("Cloud Telemetry RAG Diagnostic CLI (type 'exit' to quit)\n")
     while True:
         q = input("\nQuery > ").strip()
         if q.lower() in {"exit", "quit"}:
             break
         if not q:
             continue
-        print("\n--- Retrieved Evidence & Diagnosis ---")
+        print("\nRetrieved Evidence & Diagnosis")
         print(ask_diagnostics(q))
