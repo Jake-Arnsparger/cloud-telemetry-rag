@@ -1,6 +1,6 @@
 # cloud-telemetry-rag
 
-Python RAG pipeline built on AWS Bedrock and S3 that indexes hardware datasheets and fault logs so you can ask natural-language diagnostic questions and get grounded answers with source references.
+Python RAG pipeline built on AWS Bedrock and S3 that indexes hardware datasheets and fault logs so you can ask natural-language diagnostic questions and get answers with source references.
 
 **Hardware and Software:** Python 3.11+, `boto3`, `python-dotenv`, FAISS / NumPy, AWS S3, and AWS Bedrock (Titan Text Embeddings V2 & Bedrock Converse API) in `us-east-2`.
 
